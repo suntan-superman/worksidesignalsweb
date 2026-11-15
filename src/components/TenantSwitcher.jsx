@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import { useAuth } from '../context/AuthContext';
 import apiClient from '../services/api-client';
 import toast from 'react-hot-toast';
@@ -9,15 +9,6 @@ export default function TenantSwitcher() {
   const [isOpen, setIsOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const dropdownRef = useRef(null);
-
-  // Only show for super-admins
-  if (userClaims?.role !== 'super-admin') {
-    return null;
-  }
-
-  useEffect(() => {
-    fetchTenants();
-  }, []);
 
   // Close dropdown when clicking outside
   useEffect(() => {
@@ -31,7 +22,7 @@ export default function TenantSwitcher() {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  const fetchTenants = async () => {
+  const fetchTenants = useCallback(async () => {
     try {
       setLoading(true);
       const response = await apiClient.get('/tenants');
@@ -45,7 +36,13 @@ export default function TenantSwitcher() {
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
+
+  useEffect(() => {
+    if (userClaims?.role === 'super-admin') fetchTenants();
+  }, [fetchTenants, userClaims?.role]);
+
+  if (userClaims?.role !== 'super-admin') return null;
 
   const handleSwitch = (tenantId, tenantName) => {
     switchTenant(tenantId);

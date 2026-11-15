@@ -4,8 +4,8 @@ import { useAuth } from '../context/AuthContext';
 import { Layout, PageHeader, Card, LoadingState, EmptyState } from '../components';
 
 export const SettingsPage = () => {
-  const { currentUser } = useAuth();
-  const tenantId = 'default-tenant';
+  const { getEffectiveTenantId } = useAuth();
+  const tenantId = getEffectiveTenantId();
 
   const [selectedSensorId, setSelectedSensorId] = useState(null);
   const [formMode, setFormMode] = useState('view'); // 'view', 'edit', 'create'

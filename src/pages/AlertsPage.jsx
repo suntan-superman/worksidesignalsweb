@@ -5,8 +5,8 @@ import { Layout, PageHeader, Card, LoadingState, EmptyState, SeverityBadge, Aler
 import AIExplanationModal from '../components/AIExplanationModal';
 
 export const AlertsPage = () => {
-  const { currentUser } = useAuth();
-  const tenantId = 'default-tenant'; // In production, get from currentUser
+  const { getEffectiveTenantId } = useAuth();
+  const tenantId = getEffectiveTenantId();
   
   const [filters, setFilters] = useState({
     severity: null,

@@ -5,8 +5,8 @@ import { Layout, PageHeader, Card, LoadingState, EmptyState, SeverityBadge, Erro
 import AIExplanationModal from '../components/AIExplanationModal';
 
 export const DashboardPage = () => {
-  const { currentUser } = useAuth();
-  const tenantId = 'default-tenant'; // In production, get from currentUser
+  const { getEffectiveTenantId } = useAuth();
+  const tenantId = getEffectiveTenantId();
   
   const [selectedAlert, setSelectedAlert] = useState(null);
   const [showAIModal, setShowAIModal] = useState(false);

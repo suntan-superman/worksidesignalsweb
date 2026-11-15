@@ -14,7 +14,7 @@ import {
  */
 
 /** Toggle between API and mock data based on environment variable */
-const USE_BACKEND_API = import.meta.env.VITE_USE_BACKEND_API === 'true';
+const USE_BACKEND_API = import.meta.env.VITE_USE_BACKEND_API !== 'false';
 
 // ==================== Dashboard Queries ====================
 

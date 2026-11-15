@@ -2,11 +2,13 @@ import { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useSensor, useTimeSeries, useAlerts, useAIDetectAnomalies } from '../hooks/queries';
 import { Layout, PageHeader, Card, LoadingState, ErrorState, SeverityBadge, TimeSeriesChart } from '../components';
+import { useAuth } from '../context/AuthContext';
 
 export const SensorDetailPage = () => {
   const { sensorId } = useParams();
   const navigate = useNavigate();
-  const tenantId = 'default-tenant';
+  const { getEffectiveTenantId } = useAuth();
+  const tenantId = getEffectiveTenantId();
   const [aiAnalysis, setAiAnalysis] = useState(null);
 
   const { data: sensor, isLoading: sensorLoading, error: sensorError } = useSensor(sensorId);

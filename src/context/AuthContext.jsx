@@ -1,5 +1,7 @@
 import { createContext, useContext, useState, useEffect } from 'react';
 import { subscribeToAuthState, logoutUser } from '../services/auth';
+import { useQueryClient } from '@tanstack/react-query';
+import apiClient from '../services/api-client';
 
 /**
  * AuthContext provides authentication state and utilities throughout the app.
@@ -33,6 +35,7 @@ const AuthContext = createContext();
  * @param {React.ReactNode} props.children - Child components
  */
 export const AuthProvider = ({ children }) => {
+  const queryClient = useQueryClient();
   const [currentUser, setCurrentUser] = useState(null);
   const [userClaims, setUserClaims] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -55,14 +58,17 @@ export const AuthProvider = ({ children }) => {
           setUserClaims(claims);
           
           // Set initial active tenant to user's assigned tenant
-          if (!activeTenantId) {
-            setActiveTenantId(claims.tenantId);
-          }
+          setActiveTenantId(claims.tenantId);
+          if (claims.role === 'super-admin') {
+            apiClient.defaults.headers.common['X-Active-Tenant'] = claims.tenantId;
+          } else delete apiClient.defaults.headers.common['X-Active-Tenant'];
         } catch (err) {
           console.error('Error fetching user claims:', err);
           setUserClaims(null);
         }
       } else {
+        queryClient.clear();
+        delete apiClient.defaults.headers.common['X-Active-Tenant'];
         setUserClaims(null);
         setActiveTenantId(null);
       }
@@ -71,7 +77,7 @@ export const AuthProvider = ({ children }) => {
     });
 
     return () => unsubscribe();
-  }, [activeTenantId]);
+  }, [queryClient]);
 
   /**
    * Signs out the current user and clears all auth state.
@@ -98,6 +104,8 @@ export const AuthProvider = ({ children }) => {
   const switchTenant = (tenantId) => {
     // Only allow super-admins to switch tenants
     if (userClaims?.role === 'super-admin') {
+      apiClient.defaults.headers.common['X-Active-Tenant'] = tenantId;
+      queryClient.clear();
       setActiveTenantId(tenantId);
     }
   };

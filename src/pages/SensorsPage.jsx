@@ -7,8 +7,8 @@ import toast from 'react-hot-toast';
 
 export const SensorsPage = () => {
   const navigate = useNavigate();
-  const { currentUser } = useAuth();
-  const tenantId = 'default-tenant'; // In production, get from currentUser
+  const { getEffectiveTenantId } = useAuth();
+  const tenantId = getEffectiveTenantId();
   
   const [searchTerm, setSearchTerm] = useState('');
   const [typeFilter, setTypeFilter] = useState('');
