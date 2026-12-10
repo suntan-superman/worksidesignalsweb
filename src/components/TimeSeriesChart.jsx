@@ -38,8 +38,8 @@ const ChartFallback = () => (
 export const TimeSeriesChart = ({ data, sensorName, units, isLoading }) => {
   const { theme } = useTheme();
   const dark = theme === 'dark';
-  const foreground = dark ? '#e6edf5' : '#203448';
-  const background = dark ? '#142231' : '#ffffff';
+  const foreground = dark ? '#e6f0f4' : '#142e3a';
+  const background = dark ? '#102b3a' : '#ffffff';
   if (isLoading) {
     return <div className="p-4 text-center text-gray-500">Loading chart...</div>;
   }
@@ -74,7 +74,7 @@ export const TimeSeriesChart = ({ data, sensorName, units, isLoading }) => {
       title: units,
       labelStyle: { color: foreground },
       titleStyle: { color: foreground },
-      majorGridLines: { color: dark ? '#3b5167' : '#dbe3eb', width: 1 },
+      majorGridLines: { color: dark ? '#3b5868' : '#d3e0e4', width: 1 },
       lineStyle: { width: 0 },
       majorTickLines: { width: 0 },
       minorTickLines: { width: 0 },
@@ -98,7 +98,7 @@ export const TimeSeriesChart = ({ data, sensorName, units, isLoading }) => {
               xName="x"
               yName="y"
               name={sensorName}
-              fill={dark ? '#67e8bc' : '#087a3c'}
+              fill={dark ? '#70ebd1' : '#096d74'}
               width="2"
               marker={{
                 visible: false,

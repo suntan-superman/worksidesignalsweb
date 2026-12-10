@@ -2,9 +2,10 @@ import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { COPYRIGHT } from '../../config/appInfo';
 import { ThemeToggle } from '../ThemeToggle';
+import { BrandMark } from '../BrandMark';
 
 export function Brand({ light = false }) {
-  return <Link className={`site-brand${light ? ' is-light' : ''}`} to="/" aria-label="Workside Signals home"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#087f86"/><path d="m13 15 7-7 7 7M10 22q10-11 20 0M14 28q6-7 12 0M18 33q2-3 4 0" fill="none" stroke="white" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round"/></svg><span>Workside<span className="site-brand-sub">Signals</span></span></Link>;
+  return <Link className={`site-brand${light ? ' is-light' : ''}`} to="/" aria-label="Workside Signals home"><BrandMark size={38} /><span>Workside<span className="site-brand-sub">Signals</span></span></Link>;
 }
 
 export function PageMeta({ title, description, noindex = false }) {

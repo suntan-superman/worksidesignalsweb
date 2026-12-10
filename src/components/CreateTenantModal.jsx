@@ -318,7 +318,7 @@ export default function CreateTenantModal({ isOpen, onClose, onSuccess }) {
                   className={`
                     flex-1 px-4 py-3 text-sm font-medium transition-all relative
                     ${activeTab === tab.id
-                      ? 'bg-white text-green-600 border-b-2 border-green-600'
+                      ? 'bg-white text-primary-600 border-b-2 border-primary-600'
                       : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100'
                     }
                   `}
@@ -465,7 +465,7 @@ export default function CreateTenantModal({ isOpen, onClose, onSuccess }) {
                         disabled={loading}
                       >
                         <div className="font-bold text-gray-900">{plan.label}</div>
-                        <div className="text-sm text-green-600 font-semibold">{plan.price}</div>
+                        <div className="text-sm text-primary-600 font-semibold">{plan.price}</div>
                         <div className="text-xs text-gray-500 mt-2">
                           • {plan.maxSensors.toLocaleString()} sensors<br/>
                           • {plan.maxUsers} users

@@ -114,7 +114,7 @@ export const AlertsGrid = ({ alerts, isLoading, onAcknowledge, onExplainAlert, o
             }}
             style={{
               padding: '0.375rem 0.75rem',
-              backgroundColor: '#087a3c',
+              backgroundColor: 'var(--app-button)',
               color: 'white',
               border: 'none',
               borderRadius: '0.375rem',

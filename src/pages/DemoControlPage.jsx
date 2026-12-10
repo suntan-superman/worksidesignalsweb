@@ -94,7 +94,7 @@ export default function DemoControlPage() {
           <h1 className="text-3xl font-bold text-gray-900">Demo Control Panel</h1>
           <button
             onClick={() => navigate('/dashboard')}
-            className="px-6 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600 transition-colors font-medium shadow-lg"
+            className="px-6 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition-colors font-medium shadow-lg"
             style={{ position: 'relative', zIndex: 10 }}
           >
             📊 View Dashboard
@@ -218,7 +218,7 @@ export default function DemoControlPage() {
             <div className="flex flex-wrap gap-3">
               <button
                 onClick={() => navigate('/dashboard')}
-                className="px-5 py-2.5 bg-green-500 text-white rounded-lg hover:bg-green-600 transition-colors font-medium shadow-lg"
+                className="px-5 py-2.5 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition-colors font-medium shadow-lg"
                 style={{ position: 'relative', zIndex: 10 }}
               >
                 📊 Dashboard

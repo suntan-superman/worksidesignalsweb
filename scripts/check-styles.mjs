@@ -25,10 +25,12 @@ const required = {
   '.min-h-screen': 'min-height',
   '.max-w-md': 'max-width',
   '.text-3xl': 'font-size',
-  '.rounded-2xl': 'border-radius',
+  '.auth-card': 'border-radius',
   '.bg-gradient-to-r': 'background-image',
   '.from-green-600': '--tw-gradient-from',
-  '.px-8': 'padding-inline',
+  '.auth-body': 'padding',
+  '.auth-input': 'height',
+  '.auth-submit': 'min-height',
   '.text-primary-600': 'color',
   '.grid': 'display',
 };
@@ -36,4 +38,4 @@ const missing = Object.entries(required)
   .filter(([selector, property]) => !declarations.get(selector)?.has(property))
   .map(([selector]) => selector);
 assert.equal(missing.length, 0, `Production CSS is missing required utilities: ${missing.join(', ')}. Check Tailwind source discovery and ignore rules.`);
-console.log(`Production CSS verified: ${Object.keys(required).length} layout, theme and typography utilities across ${assets.length} stylesheet(s).`);
+console.log(`Production CSS verified: ${Object.keys(required).length} layout, theme and typography rules across ${assets.length} stylesheet(s).`);

@@ -66,7 +66,7 @@ export default function TenantSwitcher() {
       >
         <div className="flex items-center gap-2">
           <span className="text-sm font-semibold text-gray-700">Tenant:</span>
-          <span className="text-sm font-bold text-green-600">{displayName}</span>
+          <span className="text-sm font-bold text-primary-600">{displayName}</span>
         </div>
         <svg 
           className={`w-4 h-4 text-gray-500 transition-transform ${isOpen ? 'rotate-180' : ''}`}
@@ -113,7 +113,7 @@ export default function TenantSwitcher() {
                       <p className="text-xs text-gray-500 mt-0.5">{tenant.id}</p>
                     </div>
                     {tenant.id === activeTenantId && (
-                      <span className="text-green-600 font-bold">✓</span>
+                      <span className="text-primary-600 font-bold">✓</span>
                     )}
                   </div>
                 </button>

@@ -1,9 +1,10 @@
 import { useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { ConfirmationModal } from './ConfirmationModal';
 import TenantSwitcher from './TenantSwitcher';
 import { ThemeToggle } from './ThemeToggle';
+import { BrandMark } from './BrandMark';
 
 // Icons (using Unicode/Emoji for simplicity - you could use react-icons later)
 const Icons = {
@@ -28,7 +29,6 @@ export const Layout = ({ children }) => {
   const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
   const [isLoggingOut, setIsLoggingOut] = useState(false);
   const location = useLocation();
-  const navigate = useNavigate();
 
   const isActive = (path) => location.pathname === path;
 
@@ -85,7 +85,7 @@ export const Layout = ({ children }) => {
       <aside
         className={`
           app-sidebar fixed lg:static inset-y-0 left-0 z-30
-          w-64 bg-gradient-to-b from-primary-700 to-primary-800
+          w-64
           transform transition-transform duration-300 ease-in-out
           ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}
           flex flex-col shadow-xl
@@ -94,9 +94,7 @@ export const Layout = ({ children }) => {
         {/* Logo */}
         <div className="p-6 border-b border-primary-600">
           <Link to="/dashboard" className="flex items-center space-x-3">
-            <div className="w-10 h-10 bg-green-500 rounded-lg flex items-center justify-center shadow-md">
-              <span className="text-primary-700 font-bold text-xl">W</span>
-            </div>
+            <BrandMark />
             <div className="flex flex-col">
               <span className="text-black font-bold text-2xl leading-tight">Workside</span>
               <span className="text-black text-2xl font-semibold">Signals</span>
@@ -113,15 +111,8 @@ export const Layout = ({ children }) => {
                 key={item.path}
                 to={item.path}
                 onClick={() => setIsSidebarOpen(false)}
-                className={`
-                  flex items-center space-x-3 px-4 py-3 rounded-lg
-                  transition-all duration-200 group
-                  ${
-                    isActive(item.path)
-                      ? 'bg-white text-primary-700 shadow-md'
-                      : 'text-primary-100 hover:bg-green-500 hover:text-black'
-                  }
-                `}
+                aria-current={isActive(item.path) ? 'page' : undefined}
+                className="app-nav-link flex items-center space-x-3 px-4 py-3 rounded-lg"
               >
                 <Icon />
                 <span className="font-medium">{item.label}</span>
@@ -144,15 +135,8 @@ export const Layout = ({ children }) => {
                     key={item.path}
                     to={item.path}
                     onClick={() => setIsSidebarOpen(false)}
-                    className={`
-                      flex items-center space-x-3 px-4 py-3 rounded-lg
-                      transition-all duration-200 group
-                      ${
-                        isActive(item.path)
-                          ? 'bg-white text-primary-700 shadow-md'
-                          : 'text-primary-100 hover:bg-green-500 hover:text-black'
-                      }
-                    `}
+                    aria-current={isActive(item.path) ? 'page' : undefined}
+                    className="app-nav-link flex items-center space-x-3 px-4 py-3 rounded-lg"
                   >
                     <Icon />
                     <span className="font-medium">{item.label}</span>
@@ -178,7 +162,7 @@ export const Layout = ({ children }) => {
             onClick={handleLogoutClick}
             className="
               w-full flex items-center space-x-2 px-4 py-2.5 rounded-lg
-              bg-red-600 hover:bg-red-700 text-white
+              app-logout
               transition-colors duration-200 font-medium shadow-md
             "
             style={{ position: 'relative', zIndex: 10 }}

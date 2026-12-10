@@ -6,16 +6,16 @@
 
 /* Tailwind v4 does not automatically load the legacy JS theme configuration. */
 @theme {
-  --color-primary-50: #f0fdf4;
-  --color-primary-100: #dcfce7;
-  --color-primary-200: #bbf7d0;
-  --color-primary-300: #86efac;
-  --color-primary-400: #4ade80;
-  --color-primary-500: #22c55e;
-  --color-primary-600: #16a34a;
-  --color-primary-700: #15803d;
-  --color-primary-800: #166534;
-  --color-primary-900: #145231;
+  --color-primary-50: #effaf8;
+  --color-primary-100: #d8f2ed;
+  --color-primary-200: #b4e6de;
+  --color-primary-300: #83d4cd;
+  --color-primary-400: #49b7b4;
+  --color-primary-500: #087f86;
+  --color-primary-600: #096d74;
+  --color-primary-700: #07565e;
+  --color-primary-800: #10434f;
+  --color-primary-900: #0a2233;
 }
 
 /* Animated blobs for login background */
@@ -46,7 +46,7 @@
   animation-delay: 4s;
 }
 
-/* Syncfusion Grid Custom Styling - Green Theme */
+/* Syncfusion Grid Custom Styling - Workside navy/teal theme */
 .e-grid {
   border: 1px solid #e5e7eb !important;
   border-radius: 0.5rem;
@@ -64,7 +64,7 @@
 }
 
 .e-grid .e-row:hover .e-rowcell {
-  background-color: #f0fdf4 !important;
+  background-color: var(--app-accent-soft) !important;
 }
 
 .e-grid .e-row.e-altrow .e-rowcell {
@@ -77,31 +77,31 @@
 }
 
 .e-grid .e-toolbar .e-btn {
-  background-color: #10b981 !important;
-  border-color: #10b981 !important;
+  background-color: var(--app-button) !important;
+  border-color: var(--app-button) !important;
   color: white !important;
 }
 
 .e-grid .e-toolbar .e-btn:hover {
-  background-color: #059669 !important;
-  border-color: #059669 !important;
+  background-color: var(--app-button-hover) !important;
+  border-color: var(--app-button-hover) !important;
 }
 
-/* Pager styling - GREEN instead of magenta */
+/* Pager styling */
 .e-grid .e-pager {
   background-color: #ffffff !important;
   border-top: 1px solid #e5e7eb !important;
 }
 
 .e-grid .e-pager .e-currentitem {
-  background-color: #10b981 !important;
+  background-color: var(--app-button) !important;
   color: white !important;
-  border-color: #10b981 !important;
+  border-color: var(--app-button) !important;
 }
 
 .e-grid .e-pager .e-numericitem:hover {
-  background-color: #d1fae5 !important;
-  color: #065f46 !important;
+  background-color: var(--app-accent-soft) !important;
+  color: var(--app-link) !important;
 }
 
 /* Filter popup styling */
@@ -110,31 +110,31 @@
 }
 
 .e-grid .e-filterbar input:focus {
-  border-color: #10b981 !important;
-  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2) !important;
+  border-color: var(--app-button) !important;
+  box-shadow: 0 0 0 2px rgba(8, 127, 134, 0.2) !important;
 }
 
 /* Selection styling */
 .e-grid .e-selectionbackground {
-  background-color: #dcfce7 !important;
+  background-color: var(--app-accent-soft) !important;
 }
 
 /* Filter menu checkboxes */
 .e-checkbox-wrapper .e-frame.e-check {
-  background-color: #10b981 !important;
-  border-color: #10b981 !important;
+  background-color: var(--app-button) !important;
+  border-color: var(--app-button) !important;
 }
 
 /* Sort icon color */
 .e-grid .e-icon-ascending,
 .e-grid .e-icon-descending {
-  color: #10b981 !important;
+  color: var(--app-link) !important;
 }
 
 @layer components {
   .btn-primary {
     padding: 0.5rem 1rem;
-    background-color: rgb(22 163 74);
+    background-color: var(--app-button);
     color: white;
     border-radius: 0.5rem;
     font-weight: 500;
@@ -144,7 +144,7 @@
   }
 
   .btn-primary:hover {
-    background-color: rgb(21 128 61);
+    background-color: var(--app-button-hover);
   }
 
   .btn-primary:disabled {

@@ -100,7 +100,7 @@ test('chart background and labels update when the theme changes', async ({ page 
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   await expect.poll(() => page.locator('#timeseries-chart').evaluate(element => element.ej2_instances?.[0]?.theme)).toBe('MaterialDark');
   await expect(page.locator('#timeseries-chart svg')).toBeVisible();
-  await expect.poll(() => page.locator('#timeseries-chart').evaluate(element => element.ej2_instances[0].primaryXAxis.labelStyle.color)).toBe('#e6edf5');
+  await expect.poll(() => page.locator('#timeseries-chart').evaluate(element => element.ej2_instances[0].primaryXAxis.labelStyle.color)).toBe('#e6f0f4');
   await page.getByRole('button', { name: 'Switch to light mode' }).click();
   await expect.poll(() => page.locator('#timeseries-chart').evaluate(element => element.ej2_instances?.[0]?.theme)).toBe('Material');
 });

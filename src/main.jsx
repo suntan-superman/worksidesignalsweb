@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { Toaster } from 'react-hot-toast'
 import './styles/index.css'
 import './styles/theme.css'
+import './styles/auth.css'
 import { ErrorBoundary } from './components/ErrorBoundary'
 import { validateEnvironment } from './config/env-validation'
 

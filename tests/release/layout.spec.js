@@ -6,17 +6,18 @@ async function expectStyledForm(page, heading) {
     const shell = document.querySelector('#root > div');
     const title = document.querySelector('h1');
     const button = document.querySelector('button[type="submit"]');
-    const card = title.closest('.rounded-2xl');
+    const card = title.closest('.auth-card');
     const bounds = card.getBoundingClientRect();
     const buttonStyle = getComputedStyle(button);
     return {
       display: getComputedStyle(shell).display,
       headingSize: parseFloat(getComputedStyle(title).fontSize),
       cardWidth: bounds.width,
+      cardHeight: bounds.height,
       centerOffset: Math.abs(bounds.x + bounds.width / 2 - innerWidth / 2),
       borderRadius: parseFloat(getComputedStyle(card).borderRadius),
       buttonHeight: button.getBoundingClientRect().height,
-      buttonGradient: buttonStyle.backgroundImage,
+      buttonBackground: buttonStyle.backgroundColor,
       inputHeight: document.querySelector('input').getBoundingClientRect().height,
       horizontalOverflow: document.documentElement.scrollWidth - innerWidth,
     };
@@ -28,7 +29,8 @@ async function expectStyledForm(page, heading) {
   expect(metrics.centerOffset).toBeLessThan(2);
   expect(metrics.borderRadius).toBeGreaterThanOrEqual(16);
   expect(metrics.buttonHeight).toBeGreaterThanOrEqual(44);
-  expect(metrics.buttonGradient).toContain('linear-gradient');
+  expect(metrics.cardHeight).toBeLessThanOrEqual(520);
+  expect(metrics.buttonBackground).not.toBe('rgba(0, 0, 0, 0)');
   expect(metrics.inputHeight).toBeGreaterThanOrEqual(44);
   expect(metrics.horizontalOverflow).toBeLessThanOrEqual(1);
 }
