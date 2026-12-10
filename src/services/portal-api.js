@@ -6,7 +6,10 @@ export async function portalRequest(path, { method = 'GET', body, csrf, signal }
   });
   const result = await response.json().catch(() => ({}));
   if (!response.ok) {
-    const error = new Error(result.error?.message || result.message || 'The request could not be completed. Please try again.');
+    const message = response.status === 503 && path === '/auth/request'
+      ? 'Email sign-in is temporarily unavailable. Please try again later or contact Workside Software.'
+      : result.error?.message || result.message || 'The request could not be completed. Please try again.';
+    const error = new Error(message);
     error.status = response.status;
     throw error;
   }
