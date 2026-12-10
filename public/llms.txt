@@ -4,6 +4,16 @@
 
 Base URL: https://worksidesignals.com/
 
+### Public pages and website administration
+
+- [Home](https://worksidesignals.com/): product overview and application sign-in link.
+- [Frequently asked questions](https://worksidesignals.com/faq): searchable, published answers maintained by approved administrators.
+- [Terms of use](https://worksidesignals.com/terms): authorized use, account responsibilities, operational limitations, and contact information.
+- [Privacy policy](https://worksidesignals.com/privacy): account and operational data, service providers, authentication storage, retention, and privacy requests.
+- [Application sign in](https://worksidesignals.com/login): access for authorized organization users.
+
+The website administration portal uses approved-email, single-use codes and secure server sessions. Administrators can manage draft/published FAQs and testimonials, and view or edit ordinary user accounts. Published testimonials require permission to share the quote and attribution. Only the designated platform owner can grant or remove administrator access or change administrator accounts. The portal is separate from the industrial monitoring workspace; website visitors cannot enroll themselves as administrators or view private records.
+
 This overview describes the product direction and functionality represented in the current codebase. Workside Signals is an internal, authorized-access application. It is not presented as a generally available commercial service. Features, connected data sources, and operational availability depend on the configured deployment.
 
 ### About Workside Signals

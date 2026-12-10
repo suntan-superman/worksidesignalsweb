@@ -9,6 +9,7 @@ import { LoginPage } from './pages/LoginPage';
 import { ForgotPasswordPage } from './pages/ForgotPasswordPage';
 import { DashboardPage } from './pages/DashboardPage';
 import { LoadingState } from './components/LoadingState';
+import '@syncfusion/ej2/material.css';
 
 // Lazy load less frequently accessed pages for better initial load performance
 const AlertsPage = lazy(() => import('./pages/AlertsPage').then(m => ({ default: m.AlertsPage })));
@@ -123,7 +124,7 @@ function App() {
 
             {/* Admin Routes (Super Admin Only) */}
             <Route
-              path="/admin"
+              path="/admin/overview"
               element={
                 <ProtectedRoute>
                   <Suspense fallback={<PageLoadingFallback />}>

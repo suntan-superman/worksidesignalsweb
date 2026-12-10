@@ -10,5 +10,6 @@ Disallow: /settings
 Disallow: /team
 Disallow: /admin
 Disallow: /forgot-password
+Disallow: /api/portal
 
 Sitemap: https://worksidesignals.com/sitemap.xml

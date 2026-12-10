@@ -211,6 +211,7 @@ export const LoginPage = () => {
 
           {/* Footer */}
           <div className="bg-gray-50 px-8 py-3 border-t border-gray-100">
+            <p className="text-center text-sm mb-2"><a href="/" className="text-primary-600 hover:underline">← Back to home</a></p>
             <p className="text-center text-xs text-gray-500">
               © {COPYRIGHT.year} <span className="font-semibold">{COPYRIGHT.company}</span>. All rights reserved.
             </p>

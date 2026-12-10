@@ -33,10 +33,10 @@ async function expectStyledForm(page, heading) {
   expect(metrics.horizontalOverflow).toBeLessThanOrEqual(1);
 }
 
-test('built login is styled on direct, root and protected routes', async ({ page }, testInfo) => {
+test('built login is styled on direct and protected routes', async ({ page }, testInfo) => {
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
-  for (const route of ['/login', '/', '/dashboard']) {
+  for (const route of ['/login', '/dashboard']) {
     const response = await page.goto(route);
     expect(response.status()).toBe(200);
     await expect(page).toHaveURL(/\/login$/);

@@ -48,7 +48,7 @@ export const Layout = ({ children }) => {
 
   // Super Admin navigation items
   const adminNavItems = userClaims?.role === 'super-admin' ? [
-    { label: 'Admin Dashboard', path: '/admin', icon: Icons.Admin },
+    { label: 'Admin Dashboard', path: '/admin/overview', icon: Icons.Admin },
     { label: 'Tenants', path: '/admin/tenants', icon: Icons.Tenants },
     { label: 'Audit Logs', path: '/admin/audit', icon: Icons.AuditLogs },
     { label: 'Demo Control', path: '/admin/demo', icon: Icons.Demo },
