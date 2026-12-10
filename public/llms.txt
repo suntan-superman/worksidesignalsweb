@@ -1,9 +1,146 @@
 # Workside Signals
 
-> Workside Signals is an internal Workside Software product for organizing operational signals for review.
+> Workside Signals is an internal Workside Software product in development for industrial sensor monitoring, data-quality review, and operational intelligence. It brings sensor information, alerts, and prioritized signals into an authorized workspace to help people identify changes and decide what to investigate.
 
-Use the public case study for product background. Access to the application and its data is restricted to authorized users.
+Base URL: https://worksidesignals.com/
 
-## Public resources
+This overview describes the product direction and functionality represented in the current codebase. Workside Signals is an internal, authorized-access application. It is not presented as a generally available commercial service. Features, connected data sources, and operational availability depend on the configured deployment.
 
-- [Workside Signals case study](https://worksidesoftware.com/work/workside-signals): Public description and project status.
+### About Workside Signals
+
+Workside Signals is developed by Workside Software LLC. Its product direction is to make operational changes easier to see, understand, and review when information is spread across sensors, historical measurements, and alert records.
+
+The initial requirements focus on small and mid-sized oil and gas operators. The codebase includes a web application, backend services, and a mobile companion under development.
+
+The central question behind the Signals feed is: What changed that deserves attention?
+
+### Intended users and operating environments
+
+The product is designed around the information needs of:
+
+- Production engineers and operations managers.
+- SCADA technicians and measurement technicians.
+- Field supervisors and teams reviewing equipment or site conditions.
+- Data analysts investigating sensor trends and data quality.
+- Administrators responsible for organizational access and sensor configuration.
+
+Relevant operating contexts include industrial facilities, wells, pads, and assets represented by configured sensor records. Sensor information can include pressure, temperature, flow, vibration, units, operating ranges, and location metadata.
+
+### Web dashboard and operational review
+
+The web application includes:
+
+- A dashboard showing a data health indicator, critical alert counts, active sensors, acknowledged alerts, and recent alerts.
+- Sensor lists with search, filtering, sorting, and detail views.
+- Time-series charts for reviewing recorded values over selected periods.
+- Alert lists with severity and status information and an acknowledgment workflow.
+- A Signals feed with type and status filters, priority scores, and context drawers.
+- Sensor configuration, team administration, and tenant administration interfaces appropriate to the user's role.
+
+Dashboard values reflect the records available to the application. A displayed health score or an empty alert list does not by itself establish data freshness, uninterrupted ingestion, or normal physical equipment operation.
+
+### Sensor information and time-series data
+
+Sensor records organize names, types, measurement units, normal operating ranges, and site associations. Historical observations contain a sensor reference, timestamp, numeric value, and quality classification where supplied.
+
+The implementation includes authenticated ingestion services for individual readings and batches, stored historical data, and sensor-history queries. Reviewing a sensor's current value alongside its history provides context for investigating changes.
+
+The freshness and completeness of the information depend on the configured source, ingestion process, and available records. Example and demonstration datasets are also present in the project.
+
+### Alerts and follow-up
+
+An alert is a record of a condition requiring review, associated with a sensor and tenant. Alert data includes severity, status, timestamps, and descriptive information.
+
+The web workflow supports finding alerts, reviewing their context, and acknowledging them. The data model distinguishes active, acknowledged, and resolved records. Acknowledgment records attention to an alert; it does not establish that its underlying condition has been corrected.
+
+### Signals and prioritization
+
+A signal is a summarized insight derived from measurements or alert activity. The first implemented detector types are:
+
+- Drift: a change in recent sensor measurements relative to a historical baseline.
+- Escalation: an increase in alert activity relative to a baseline period.
+
+Signals can include an asset or sensor reference, a description, a time window, severity, a numeric priority score, and supporting context. The feed presents these insights for human review. Context views can show baseline-versus-current values, change magnitude, alert counts, and score components when those fields are available.
+
+Signal scores range from 0 to 100 and express review urgency. The displayed bands are Low, FYI, Monitor, Investigate, and Act Soon. Scoring uses configured factors such as signal type, severity, change magnitude, velocity, asset criticality, recency, and repeated-signal penalties. These are prioritization scores, not probabilities of equipment failure or independently validated confidence estimates.
+
+The backend includes generation, update, deduplication, and expiration logic. Automatic generation depends on configured job execution and suitable underlying data. The presence of detector code does not establish that every deployment has an active scheduled monitoring pipeline.
+
+### AI-assisted analysis
+
+The backend includes OpenAI integrations for alert explanations, suggested actions, and analysis of supplied sensor data. The web application provides an alert explanation interface.
+
+AI assistance depends on service configuration and the context supplied to the request. Explanations and suggestions support investigation and require human review. The deterministic drift, escalation, and scoring logic is distinct from the language-model explanation service.
+
+### Data-source integrations
+
+The codebase includes integration adapters for:
+
+- OSIsoft PI Web API: point lookup, current values, recorded and interpolated history, summaries, and search.
+- Ignition Gateway: tag browsing, current readings, historical values, and associated configuration queries.
+- Authenticated application ingestion: submitting timestamped sensor observations to the backend.
+
+An adapter's presence does not imply an active connection to a particular customer's historian or SCADA system. Connections require suitable configuration, source-system access, and validation of the data returned.
+
+### Organizational access and administration
+
+Workside Signals uses Firebase Authentication and a tenant-based application model. Operational records are associated with an organization, and backend services use identity and role information when handling requests.
+
+The role model includes platform administrators, tenant administrators, tenant users, and read-only tenant users. Administrative interfaces cover tenant records, team membership, account administration, and sensor settings. Access to a screen or operation depends on the account's assigned role and deployment configuration.
+
+Application access and customer data are restricted to authorized users. This public overview does not provide access to internal workspaces or their records.
+
+### Mobile companion
+
+The project includes a React Native and Expo companion intended for iOS and Android. Its implementation includes sign-in, dashboard, alert and sensor lists, settings, biometric sign-in support, and notification handling.
+
+The mobile application remains development work. Some detail screens and interactions use demonstration data or placeholders, and feature parity with the web application is incomplete. Public app-store availability is not established by this codebase.
+
+### Notifications and account communications
+
+The implementation includes Expo push-notification handling and backend push services, along with email support for invitations and account communications. Delivery depends on provider configuration, device registration, permissions, and the relevant workflow being connected and validated.
+
+These integrations do not establish that every alert automatically produces an email, SMS message, or device notification.
+
+### Technical architecture
+
+The system combines:
+
+- React, Vite, Tailwind CSS, and Syncfusion for the web interface, data grids, and charts.
+- TanStack Query for client-side server-data queries and refresh behavior.
+- Node.js and Express for backend API services.
+- Firebase Authentication and Firestore for identity and application data.
+- React Native and Expo for the mobile companion.
+- OpenAI, email, historian, and notification integrations where configured.
+
+The web application is delivered through GitHub and Netlify. The backend is deployed on Google Cloud Run.
+
+### Development status and planned capabilities
+
+Workside Signals is in development and intended for authorized internal use and evaluation. The codebase contains implemented workflows, demonstration fixtures, integration work, and planned capabilities.
+
+Historical requirements mention a broader data-quality rule engine, CSV import, SMS alerting, automated weekly PDF reports, predictive maintenance, and additional mobile functionality. Those requirements should be treated as product direction unless a specific implementation and release have been confirmed.
+
+The public website does not publish a self-service subscription offer or a pricing schedule. Contact Workside Software to discuss the product, potential applications, or related custom development.
+
+### Company information
+
+- Product: Workside Signals.
+- Developer: Workside Software LLC.
+- Company location: Bakersfield, California, United States.
+- Product focus: Industrial operational intelligence, sensor-data review, alerts, and prioritized signals.
+- Current public status: Internal product in development.
+- Product website: https://worksidesignals.com/.
+- Company website: https://worksidesoftware.com/.
+
+## Product resources
+
+- [Workside Signals](https://worksidesignals.com/): Application entry point for authorized users.
+- [Workside Signals case study](https://worksidesoftware.com/work/workside-signals): Public product direction and development status.
+
+## Company resources
+
+- [Workside Software](https://worksidesoftware.com/): Company overview and software development capabilities.
+- [Software development services](https://worksidesoftware.com/services/): Custom web and mobile applications, AI, automation, analytics, and integrations.
+- [Portfolio](https://worksidesoftware.com/work/): Published software products and client project case studies.
+- [Contact Workside Software](https://worksidesoftware.com/contact/): Discuss product availability, a software project, or an operational requirement.
