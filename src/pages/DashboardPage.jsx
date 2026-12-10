@@ -122,7 +122,9 @@ export const DashboardPage = () => {
         {/* Recent Alerts Section */}
         <Card>
           <h2 className="text-xl font-bold text-gray-900 mb-4">Recent Alerts</h2>
-          {recentAlerts && recentAlerts.length > 0 ? (
+          {alertsLoading ? <LoadingState /> : alertsError ? (
+            <ErrorState title="Unable to load recent alerts" message={alertsError.message} onRetry={refetchAlerts} />
+          ) : recentAlerts && recentAlerts.length > 0 ? (
             <div className="overflow-x-auto">
               <table className="w-full">
                 <thead>
@@ -171,7 +173,7 @@ export const DashboardPage = () => {
           ) : (
             <EmptyState
               title="No alerts"
-              message="Your data quality is looking good!"
+              message="No recent active alerts were returned. Check sensor freshness before drawing conclusions about data quality."
               icon="✅"
             />
           )}
