@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+
+# Authenticated workspaces and account recovery are not discovery pages.
+Disallow: /dashboard
+Disallow: /alerts
+Disallow: /sensors
+Disallow: /signals
+Disallow: /settings
+Disallow: /team
+Disallow: /admin
+Disallow: /forgot-password
+
+Sitemap: https://worksidesignals.com/sitemap.xml
