@@ -12,6 +12,12 @@ export const AdminDashboardPage = () => {
     return <Navigate to="/dashboard" replace />;
   }
 
+  return <AdminDashboardContent />;
+};
+
+const AdminDashboardContent = () => {
+  const { userClaims } = useAuth();
+
   const { data, isLoading, error } = useQuery({
     queryKey: ['admin-dashboard'],
     queryFn: async () => {

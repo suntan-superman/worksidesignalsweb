@@ -8,16 +8,17 @@ import CreateTenantModal from '../components/CreateTenantModal';
 import toast from 'react-hot-toast';
 
 export const TenantsPage = () => {
+  const { userClaims } = useAuth();
+  if (userClaims?.role !== 'super-admin') return <Navigate to="/dashboard" replace />;
+  return <TenantsPageContent />;
+};
+
+const TenantsPageContent = () => {
   const { userClaims, switchTenant, activeTenantId } = useAuth();
   const queryClient = useQueryClient();
   const [showCreateModal, setShowCreateModal] = useState(false);
   const [selectedTenant, setSelectedTenant] = useState(null);
   const [showDetailsModal, setShowDetailsModal] = useState(false);
-
-  // Only super-admins can access
-  if (userClaims?.role !== 'super-admin') {
-    return <Navigate to="/dashboard" replace />;
-  }
 
   const { data, isLoading } = useQuery({
     queryKey: ['tenants'],

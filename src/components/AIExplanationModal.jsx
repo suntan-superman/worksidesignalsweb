@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import apiClient from '../services/api-client';
 import toast from 'react-hot-toast';
 
@@ -9,13 +9,7 @@ export default function AIExplanationModal({ alert, sensor, onClose }) {
   const [showActions, setShowActions] = useState(false);
   const [error, setError] = useState(null);
 
-  useEffect(() => {
-    if (alert && sensor) {
-      fetchExplanation();
-    }
-  }, [alert, sensor]);
-
-  const fetchExplanation = async () => {
+  const fetchExplanation = useCallback(async () => {
     try {
       setLoading(true);
       setError(null);
@@ -34,7 +28,11 @@ export default function AIExplanationModal({ alert, sensor, onClose }) {
     } finally {
       setLoading(false);
     }
-  };
+  }, [alert, sensor]);
+
+  useEffect(() => {
+    if (alert && sensor) fetchExplanation();
+  }, [alert, sensor, fetchExplanation]);
 
   const fetchActions = async () => {
     try {

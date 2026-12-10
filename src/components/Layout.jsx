@@ -7,8 +7,9 @@ import TenantSwitcher from './TenantSwitcher';
 // Icons (using Unicode/Emoji for simplicity - you could use react-icons later)
 const Icons = {
   Dashboard: () => <span className="text-xl">📊</span>,
+  Signals: () => <span className="text-xl">📡</span>,
   Alerts: () => <span className="text-xl">🚨</span>,
-  Sensors: () => <span className="text-xl">📡</span>,
+  Sensors: () => <span className="text-xl">🔧</span>,
   Team: () => <span className="text-xl">👥</span>,
   Settings: () => <span className="text-xl">⚙️</span>,
   Admin: () => <span className="text-xl">🔧</span>,
@@ -32,6 +33,7 @@ export const Layout = ({ children }) => {
 
   const navItems = [
     { label: 'Dashboard', path: '/dashboard', icon: Icons.Dashboard },
+    { label: 'Signals', path: '/signals', icon: Icons.Signals },
     { label: 'Alerts', path: '/alerts', icon: Icons.Alerts },
     { label: 'Sensors', path: '/sensors', icon: Icons.Sensors },
   ];

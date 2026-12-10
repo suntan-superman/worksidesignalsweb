@@ -6,6 +6,7 @@
 
 import axios from 'axios';
 import { getAuthInstance } from '../config/firebase';
+import { toSignalFeed, toSignalView } from './signal-adapter';
 
 /** Base URL for the API, configurable via environment variable */
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'https://workside-signals-api-b4elbrm5vq-uc.a.run.app';
@@ -346,6 +347,71 @@ export const ingestionAPI = {
   ingestSingle: async (dataPoint) => {
     const response = await apiClient.post('/ingest/single', dataPoint);
     return response.data;
+  },
+};
+
+// ==================== Signals API ====================
+
+/**
+ * Signals API module - For Signal Feed (drift/escalation detection)
+ * @namespace signalsAPI
+ */
+export const signalsAPI = {
+  /**
+   * Get signals with optional filtering
+   * @param {Object} [filters] - Filter options
+   * @param {string} [filters.type] - Filter by signal type (drift, escalation)
+   * @param {string} [filters.status] - Filter by status (active, acknowledged, expired)
+   * @param {number} [filters.limit] - Maximum number of signals to return (default: 20)
+   * @param {string} [filters.cursor] - Pagination cursor for next page
+   * @param {AbortSignal} [signal] - Optional abort signal for cancellation
+   * @returns {Promise<Object>} Object with signals array and pagination info
+   */
+  list: async (filters = {}, signal) => {
+    const response = await apiClient.get('/signals', {
+      params: {
+        tenantId: filters.tenantId,
+        type: filters.type?.toUpperCase(),
+        status: filters.status?.toUpperCase(),
+        limit: filters.limit,
+        cursor: filters.cursor,
+      },
+      signal,
+    });
+    return toSignalFeed(response.data);
+  },
+
+  /**
+   * Get a single signal by ID
+   * @param {string} signalId - The signal ID
+   * @param {AbortSignal} [signal] - Optional abort signal for cancellation
+   * @returns {Promise<Object>} Signal object with full details
+   */
+  getById: async (signalId, signal) => {
+    const response = await apiClient.get(`/signals/${signalId}`, { signal });
+    return toSignalView(response.data);
+  },
+
+  /**
+   * Get signals for a specific asset
+   * @param {string} assetId - The asset ID
+   * @param {Object} [filters] - Filter options
+   * @param {string} [filters.type] - Filter by signal type
+   * @param {string} [filters.status] - Filter by status
+   * @param {number} [filters.limit] - Maximum number of signals to return
+   * @param {AbortSignal} [signal] - Optional abort signal for cancellation
+   * @returns {Promise<Object>} Object with signals array for the asset
+   */
+  getByAsset: async (assetId, filters = {}, signal) => {
+    const response = await apiClient.get(`/signals/asset/${assetId}`, {
+      params: {
+        type: filters.type,
+        status: filters.status,
+        limit: filters.limit,
+      },
+      signal,
+    });
+    return toSignalFeed(response.data);
   },
 };
 

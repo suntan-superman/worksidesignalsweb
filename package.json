@@ -6,20 +6,22 @@
   "scripts": {
     "dev": "vite --open --port 3000",
     "start": "vite --open --port 3000",
-    "build": "vite build",
+    "build": "vite build && node scripts/check-styles.mjs",
     "lint": "eslint .",
     "preview": "vite preview",
     "test": "vitest",
     "test:ui": "vitest --ui",
-    "test:coverage": "vitest run --coverage"
+    "test:coverage": "vitest run --coverage",
+    "test:release": "playwright test --config=playwright.release.config.js",
+    "test:syncfusion": "playwright test --config=playwright.syncfusion.config.js"
   },
   "dependencies": {
-    "@syncfusion/ej2": "^31.2.16",
-    "@syncfusion/ej2-base": "^31.2.12",
-    "@syncfusion/ej2-data": "^31.2.16",
-    "@syncfusion/ej2-react-buttons": "^31.2.16",
-    "@syncfusion/ej2-react-charts": "^31.2.16",
-    "@syncfusion/ej2-react-grids": "^31.2.16",
+    "@syncfusion/ej2": "35.1.37",
+    "@syncfusion/ej2-base": "35.1.37",
+    "@syncfusion/ej2-data": "35.1.37",
+    "@syncfusion/ej2-react-buttons": "35.1.37",
+    "@syncfusion/ej2-react-charts": "35.1.37",
+    "@syncfusion/ej2-react-grids": "35.1.37",
     "@tanstack/react-query": "^5.90.12",
     "axios": "^1.13.2",
     "firebase": "^12.6.0",
@@ -30,6 +32,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.39.1",
+    "@playwright/test": "^1.65.2",
     "@tailwindcss/postcss": "^4.1.17",
     "@testing-library/dom": "^10.4.1",
     "@testing-library/jest-dom": "^6.9.1",
@@ -48,5 +51,8 @@
     "tailwindcss": "^4.1.17",
     "vite": "^7.2.4",
     "vitest": "^4.0.16"
+  },
+  "overrides": {
+    "@grpc/grpc-js": "1.14.5"
   }
 }

@@ -14,6 +14,7 @@ import { LoadingState } from './components/LoadingState';
 const AlertsPage = lazy(() => import('./pages/AlertsPage').then(m => ({ default: m.AlertsPage })));
 const SensorsPage = lazy(() => import('./pages/SensorsPage').then(m => ({ default: m.SensorsPage })));
 const SensorDetailPage = lazy(() => import('./pages/SensorDetailPage').then(m => ({ default: m.SensorDetailPage })));
+const SignalsPage = lazy(() => import('./pages/SignalsPage').then(m => ({ default: m.SignalsPage })));
 const SettingsPage = lazy(() => import('./pages/SettingsPage').then(m => ({ default: m.SettingsPage })));
 const AdminDashboardPage = lazy(() => import('./pages/AdminDashboardPage').then(m => ({ default: m.AdminDashboardPage })));
 const TenantsPage = lazy(() => import('./pages/TenantsPage').then(m => ({ default: m.TenantsPage })));
@@ -65,6 +66,16 @@ function App() {
                 <ProtectedRoute>
                   <Suspense fallback={<PageLoadingFallback />}>
                     <AlertsPage />
+                  </Suspense>
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/signals"
+              element={
+                <ProtectedRoute>
+                  <Suspense fallback={<PageLoadingFallback />}>
+                    <SignalsPage />
                   </Suspense>
                 </ProtectedRoute>
               }

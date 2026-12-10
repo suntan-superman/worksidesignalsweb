@@ -7,26 +7,18 @@ import toast from 'react-hot-toast';
 
 export const TeamPage = () => {
   const { userClaims } = useAuth();
+  if (!['super-admin', 'tenant-admin'].includes(userClaims?.role)) {
+    return <Layout><PageHeader title="Access Denied" /><Card>You don't have permission to access team management.</Card></Layout>;
+  }
+  return <TeamPageContent />;
+};
+
+const TeamPageContent = () => {
+  const { userClaims } = useAuth();
   const queryClient = useQueryClient();
   const [showInviteModal, setShowInviteModal] = useState(false);
   const [resetLinkModal, setResetLinkModal] = useState(null);
   const [editingUser, setEditingUser] = useState(null);
-
-  // Only admins can access
-  const isAdmin = ['super-admin', 'tenant-admin'].includes(userClaims?.role);
-
-  if (!isAdmin) {
-    return (
-      <Layout>
-        <PageHeader title="Access Denied" />
-        <div className="p-6">
-          <Card>
-            <p>You don't have permission to access team management.</p>
-          </Card>
-        </div>
-      </Layout>
-    );
-  }
 
   // Fetch users for current tenant
   const { data, isLoading, error } = useQuery({

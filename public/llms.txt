@@ -1,0 +1,9 @@
+# Workside Signals
+
+> Workside Signals is an internal Workside Software product for organizing operational signals for review.
+
+Use the public case study for product background. Access to the application and its data is restricted to authorized users.
+
+## Public resources
+
+- [Workside Signals case study](https://worksidesoftware.com/work/workside-signals): Public description and project status.
