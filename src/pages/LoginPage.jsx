@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { loginUser } from '../services/auth';
 import { COPYRIGHT } from '../config/appInfo';
+import { ThemeToggle } from '../components/ThemeToggle';
 
 // Email validation regex
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -82,6 +83,7 @@ export const LoginPage = () => {
       </div>
 
       <div className="w-full max-w-md relative z-10">
+        <div className="auth-theme-switch"><ThemeToggle /></div>
         {/* Main Card */}
         <div className="bg-white/95 backdrop-blur-sm rounded-2xl shadow-2xl overflow-hidden">
           {/* Header Section with Gradient */}

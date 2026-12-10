@@ -1,5 +1,6 @@
 import React, { Suspense, lazy } from 'react';
 import { LoadingState } from './LoadingState';
+import { useTheme } from '../hooks/useTheme';
 
 // Lazy load heavy Syncfusion components to improve initial bundle size
 const ChartComponent = lazy(() => 
@@ -35,6 +36,10 @@ const ChartFallback = () => (
  * @param {boolean} props.isLoading - Whether data is still loading
  */
 export const TimeSeriesChart = ({ data, sensorName, units, isLoading }) => {
+  const { theme } = useTheme();
+  const dark = theme === 'dark';
+  const foreground = dark ? '#e6edf5' : '#203448';
+  const background = dark ? '#142231' : '#ffffff';
   if (isLoading) {
     return <div className="p-4 text-center text-gray-500">Loading chart...</div>;
   }
@@ -52,17 +57,24 @@ export const TimeSeriesChart = ({ data, sensorName, units, isLoading }) => {
 
   const chartProps = {
     id: 'timeseries-chart',
+    theme: dark ? 'MaterialDark' : 'Material',
+    background,
+    titleStyle: { color: foreground },
     primaryXAxis: {
       valueType: 'DateTime',
       labelFormat: 'h:mm a',
       intervalType: 'Hours',
       interval: 3,
       majorGridLines: { width: 0 },
-      background: 'white',
+      labelStyle: { color: foreground },
+      background,
     },
     primaryYAxis: {
       labelFormat: '{value}',
       title: units,
+      labelStyle: { color: foreground },
+      titleStyle: { color: foreground },
+      majorGridLines: { color: dark ? '#3b5167' : '#dbe3eb', width: 1 },
       lineStyle: { width: 0 },
       majorTickLines: { width: 0 },
       minorTickLines: { width: 0 },
@@ -78,7 +90,7 @@ export const TimeSeriesChart = ({ data, sensorName, units, isLoading }) => {
   return (
     <Suspense fallback={<ChartFallback />}>
       <div style={{ width: '100%', height: '400px' }}>
-        <ChartComponent {...chartProps}>
+        <ChartComponent key={theme} {...chartProps}>
           <Inject services={[LineSeries, DateTime, Legend, Tooltip]} />
           <SeriesCollectionDirective>
             <SeriesDirective
@@ -86,6 +98,7 @@ export const TimeSeriesChart = ({ data, sensorName, units, isLoading }) => {
               xName="x"
               yName="y"
               name={sensorName}
+              fill={dark ? '#67e8bc' : '#087a3c'}
               width="2"
               marker={{
                 visible: false,

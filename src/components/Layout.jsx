@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { ConfirmationModal } from './ConfirmationModal';
 import TenantSwitcher from './TenantSwitcher';
+import { ThemeToggle } from './ThemeToggle';
 
 // Icons (using Unicode/Emoji for simplicity - you could use react-icons later)
 const Icons = {
@@ -71,7 +72,7 @@ export const Layout = ({ children }) => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 flex">
+    <div className="app-shell min-h-screen bg-gray-50 flex">
       {/* Mobile Overlay */}
       {isSidebarOpen && (
         <div
@@ -83,7 +84,7 @@ export const Layout = ({ children }) => {
       {/* Sidebar */}
       <aside
         className={`
-          fixed lg:static inset-y-0 left-0 z-30
+          app-sidebar fixed lg:static inset-y-0 left-0 z-30
           w-64 bg-gradient-to-b from-primary-700 to-primary-800
           transform transition-transform duration-300 ease-in-out
           ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}
@@ -189,12 +190,12 @@ export const Layout = ({ children }) => {
       </aside>
 
       {/* Main Content Area */}
-      <div className="flex-1 flex flex-col min-h-screen">
+      <div className="flex-1 flex flex-col min-h-screen min-w-0">
         {/* Top Bar (Desktop) - Hidden on mobile */}
         <header className="hidden lg:block bg-white shadow-sm border-b border-gray-200 sticky top-0 z-10">
           <div className="flex items-center justify-between px-6 py-3">
             <h1 className="text-xl font-bold text-gray-900">Dashboard</h1>
-            <TenantSwitcher />
+            <div className="flex items-center gap-3"><ThemeToggle /><TenantSwitcher /></div>
           </div>
         </header>
 
@@ -203,12 +204,13 @@ export const Layout = ({ children }) => {
           <div className="flex items-center justify-between px-4 py-3">
             <button
               onClick={() => setIsSidebarOpen(true)}
+              aria-label="Open navigation"
               className="p-2 rounded-lg text-gray-700 hover:bg-gray-100"
             >
               <Icons.Menu />
             </button>
             <h1 className="text-lg font-bold text-gray-900">Workside Signals</h1>
-            <div className="w-10" /> {/* Spacer for centering */}
+            <ThemeToggle compact />
           </div>
         </header>
 
