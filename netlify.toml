@@ -7,3 +7,4 @@
 
 [context.production.environment]
   VITE_USE_BACKEND_API = "true"
+  VITE_FIREBASE_MEASUREMENT_ID = "G-G4T5JHK76H"

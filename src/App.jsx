@@ -10,6 +10,7 @@ import { ForgotPasswordPage } from './pages/ForgotPasswordPage';
 import { DashboardPage } from './pages/DashboardPage';
 import { LoadingState } from './components/LoadingState';
 import '@syncfusion/ej2/material.css';
+import { AnalyticsConsent } from './components/AnalyticsConsent';
 
 // Lazy load less frequently accessed pages for better initial load performance
 const AlertsPage = lazy(() => import('./pages/AlertsPage').then(m => ({ default: m.AlertsPage })));
@@ -46,6 +47,7 @@ function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <BrowserRouter>
+        <AnalyticsConsent />
         <AuthProvider>
           <Routes>
             {/* Public Routes */}
