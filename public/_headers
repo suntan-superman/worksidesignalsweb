@@ -1,3 +1,7 @@
+/login
+  X-Robots-Tag: noindex, nofollow
+/login/
+  X-Robots-Tag: noindex, nofollow
 /admin
   X-Robots-Tag: noindex, nofollow
   Cache-Control: no-store
