@@ -9,7 +9,7 @@ export function Brand({ light = false }) {
   return <Link className={`site-brand${light ? ' is-light' : ''}`} to="/" aria-label="Workside Signals home"><BrandMark size={38} /><span>Workside<span className="site-brand-sub">Signals</span></span></Link>;
 }
 
-export function PageMeta({ title, description, noindex = false }) {
+export function PageMeta({ title, description, noindex = false, canonicalPath }) {
   const { pathname } = useLocation();
   useEffect(() => {
     document.title = `${title} | Workside Signals`;
@@ -20,9 +20,9 @@ export function PageMeta({ title, description, noindex = false }) {
     }
     let canonical = document.querySelector('link[rel="canonical"]');
     if (!canonical) { canonical = document.createElement('link'); canonical.rel = 'canonical'; document.head.append(canonical); }
-    canonical.href = `https://worksidesignals.com${pathname === '/' ? '/' : pathname}`;
+    canonical.href = `https://worksidesignals.com${canonicalPath || pathname}`;
     window.scrollTo(0, 0);
-  }, [title, description, pathname, noindex]);
+  }, [title, description, pathname, noindex, canonicalPath]);
   return null;
 }
 
