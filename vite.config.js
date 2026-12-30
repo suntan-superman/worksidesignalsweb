@@ -12,6 +12,7 @@ export default defineConfig({
       input: [
         fileURLToPath(new URL('./index.html', import.meta.url)),
         fileURLToPath(new URL('./articles/weekly-competitive-intelligence-report/index.html', import.meta.url)),
+        fileURLToPath(new URL('./articles/monitor-competitor-website-changes-2027/index.html', import.meta.url)),
       ],
     },
   },

@@ -13,7 +13,7 @@ if (envValidation.valid) {
   console.log('✅ Environment configuration validated');
 }
 
-const publicPaths = ['/', '/faq', '/terms', '/privacy', '/privacy-policy', '/articles/weekly-competitive-intelligence-report', '/admin', '/admin/login'];
+const publicPaths = ['/', '/faq', '/terms', '/privacy', '/privacy-policy', '/articles/weekly-competitive-intelligence-report', '/articles/monitor-competitor-website-changes-2027', '/admin', '/admin/login'];
 const publicPage = publicPaths.includes(window.location.pathname.replace(/\/$/, '') || '/');
 // Keep each dynamic import in its own loader so Vite attaches the correct CSS dependencies.
 const PublicApplication = lazy(() => import('./PublicApp.jsx'));
